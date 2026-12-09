@@ -37,6 +37,18 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BaseColor:
+        m_Texture: {fileID: 2800000, guid: 9d7557e9ea1b87b4e8d00de998120337, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrayScale:
+        m_Texture: {fileID: 2800000, guid: 9d7557e9ea1b87b4e8d00de998120337, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_41d7685569364c329d92aa552056f28b_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 257b1ccb103d07a4fbfccd95a81ce593, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_d328526a611e44c4927e2def5d9430f3_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: 9d7557e9ea1b87b4e8d00de998120337, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -55,9 +67,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Metalic: 1
+    - _NormalStrenght: 0.05
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Scale: 2
+    - _Scale: 2.91
+    - _Smoothness: 0.3
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
