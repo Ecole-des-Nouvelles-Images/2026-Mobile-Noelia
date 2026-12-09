@@ -220,6 +220,7 @@ GameObject:
   - component: {fileID: 912290994}
   - component: {fileID: 912290993}
   - component: {fileID: 912290992}
+  - component: {fileID: 912290998}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -368,6 +369,22 @@ Transform:
   - {fileID: 1395892381}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &912290998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912290991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da8197dca5a194d48975d300ba1500ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GyroscopeController
+  _gyroSensitivity: 5
+  _visual: {fileID: 1991841949}
+  _maxRotation: 30
+  _rotationSpeed: 8
 --- !u!1 &918998043
 GameObject:
   m_ObjectHideFlags: 0

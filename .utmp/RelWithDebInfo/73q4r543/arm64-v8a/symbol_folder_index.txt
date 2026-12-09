@@ -1,0 +1,1 @@
+C:\Users\j.naval\Desktop\LocalRepo\2026-Mobile-Noelia\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\build\intermediates\cxx\RelWithDebInfo\73q4r543\obj\arm64-v8a

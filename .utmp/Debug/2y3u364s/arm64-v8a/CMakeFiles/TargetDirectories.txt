@@ -1,0 +1,5 @@
+C:/Users/j.naval/Desktop/LocalRepo/2026-Mobile-Noelia/.utmp/Debug/2y3u364s/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/j.naval/Desktop/LocalRepo/2026-Mobile-Noelia/.utmp/Debug/2y3u364s/arm64-v8a/CMakeFiles/rebuild_cache.dir
+C:/Users/j.naval/Desktop/LocalRepo/2026-Mobile-Noelia/.utmp/Debug/2y3u364s/arm64-v8a/GameActivity/CMakeFiles/game.dir
+C:/Users/j.naval/Desktop/LocalRepo/2026-Mobile-Noelia/.utmp/Debug/2y3u364s/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+C:/Users/j.naval/Desktop/LocalRepo/2026-Mobile-Noelia/.utmp/Debug/2y3u364s/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir

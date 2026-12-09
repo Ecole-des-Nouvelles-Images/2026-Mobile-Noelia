@@ -1,0 +1,2 @@
+C:\Users\j.naval\Desktop\LocalRepo\2026-Mobile-Noelia\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Users\j.naval\Desktop\LocalRepo\2026-Mobile-Noelia\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt
