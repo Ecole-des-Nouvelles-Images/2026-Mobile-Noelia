@@ -10,31 +10,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.914
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.25000003
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.449
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.99066174
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.136343
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -42,23 +42,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -15.673
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8270796572254877678, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8270796572254877678, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 448cd176cb2923247bb4cfd2d3b6fd23, type: 2}
     - target: {fileID: -6901761991488456778, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6901761991488456778, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 448cd176cb2923247bb4cfd2d3b6fd23, type: 2}
+    - target: {fileID: -4226502129401637244, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4226502129401637244, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 448cd176cb2923247bb4cfd2d3b6fd23, type: 2}
+    - target: {fileID: -3258944204687758752, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 900865262074457681, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
       propertyPath: m_Name
       value: SM_Bench01
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1057039229310748084, guid: cc13f18a9982bf34ebbe1fcc457eba68, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

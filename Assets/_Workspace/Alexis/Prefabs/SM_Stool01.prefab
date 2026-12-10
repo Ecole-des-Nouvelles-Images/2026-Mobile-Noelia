@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.8446579
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -11.869
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -48,17 +48,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8055315216404389889, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6589701806691393214, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -6589701806691393214, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 448cd176cb2923247bb4cfd2d3b6fd23, type: 2}
     - target: {fileID: -6532055803787292656, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6532055803787292656, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 448cd176cb2923247bb4cfd2d3b6fd23, type: 2}
+    - target: {fileID: -6051437353820241922, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1215088673186257983, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
       propertyPath: m_Name
       value: SM_Stool01
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1317170113103961355, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1317170113103961355, guid: 676f18ae2eacec242ab75a5a48804ba0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

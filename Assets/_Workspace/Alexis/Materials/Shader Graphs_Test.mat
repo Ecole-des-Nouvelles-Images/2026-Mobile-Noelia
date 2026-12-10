@@ -63,8 +63,8 @@ Material:
     - _NormalStrenght: 0.02
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Scale: 18.37
-    - _Smoothness: 0.36
+    - _Scale: 50.5
+    - _Smoothness: 0.88
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
