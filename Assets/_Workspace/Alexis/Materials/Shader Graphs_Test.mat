@@ -61,9 +61,10 @@ Material:
     m_Floats:
     - _Metalic: 0
     - _NormalStrenght: 0.02
+    - _Offset: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Scale: 50.5
+    - _Scale: 3.73
     - _Smoothness: 0.88
     m_Colors: []
   m_BuildTextureStacks: []

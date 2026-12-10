@@ -67,12 +67,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Metalic: 0.74
-    - _NormalStrenght: 0.05
+    - _Metalic: 0.5
+    - _NormalStrenght: 0.16
+    - _Offset: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Scale: 2.91
-    - _Smoothness: 0.5
+    - _Smoothness: 0.81
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
