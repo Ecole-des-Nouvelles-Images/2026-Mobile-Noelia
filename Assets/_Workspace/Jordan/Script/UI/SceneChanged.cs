@@ -20,4 +20,10 @@ public class SceneChanged : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene("MenuPrincipal");
     }
+    
+    public void GameOver()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("GameOver");
+    }
 }

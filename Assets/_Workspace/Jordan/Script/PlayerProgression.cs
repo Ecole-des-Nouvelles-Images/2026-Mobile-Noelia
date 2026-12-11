@@ -10,7 +10,7 @@ public class PlayerProgression : MonoBehaviour
     [Header("Difficulty Thresholds")]
     [SerializeField] private float[] _difficultyThresholds;
 
-    private float _moveSpeedMultiplier = 1f;
+    private float _moveSpeedMultiplier;
     private float _actualProgression;
     private float _actualSpeed;
     private int _currentThreshold;
@@ -30,14 +30,11 @@ public class PlayerProgression : MonoBehaviour
 
         // Limite la vitesse maximale
         if (_actualSpeed >= _speedLimitation)
-        {
             _actualSpeed = _speedLimitation;
-        }
-
-        // Calcule la distance parcourue
+        
         _actualProgression += _actualSpeed * Time.deltaTime;
 
-        // Augmente la vitesse lorsque le joueur atteint un seuil
+        // Augmente la vitesse lorsque le joueur atteint un des seuils de vitesse
         if (_currentThreshold < _difficultyThresholds.Length && _actualProgression >= _difficultyThresholds[_currentThreshold] && _actualSpeed < _speedLimitation)
         {
             _moveSpeedMultiplier += _speedMultiplierAugmentation;
