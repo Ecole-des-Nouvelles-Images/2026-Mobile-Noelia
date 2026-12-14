@@ -10,7 +10,7 @@ public class PlayerProgression : MonoBehaviour
     [Header("Difficulty Thresholds")]
     [SerializeField] private float[] _difficultyThresholds;
 
-    private float _moveSpeedMultiplier;
+    private float _moveSpeedMultiplier = 1f;
     private float _actualProgression;
     private float _actualSpeed;
     private int _currentThreshold;
