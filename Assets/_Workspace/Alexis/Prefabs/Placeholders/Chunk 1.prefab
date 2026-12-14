@@ -458,7 +458,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3169643811970436665}
   m_Layer: 0
-  m_Name: Endzone
+  m_Name: EndPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
