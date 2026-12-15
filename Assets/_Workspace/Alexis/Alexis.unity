@@ -323,17 +323,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc08ae34d34d4ee41b42f38646c4c432, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  _laneDistance: 3
-  _laneChangeSpeed: 10
   _jump: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _jumpForce: 7
+  _groundNormalThreshold: 0.5
   _slideDuration: 1
   _slideHeight: 0.8
   _slideRadius: 0.25
-  _visual: {fileID: 418656146}
-  _slideVisualScale: 0.5
+  _slideSpeed: 8
+  _cameraSlideHeight: 0.5
   _minimumSwipeDistance: 50
-  _diveForce: 15
 --- !u!54 &418656149
 Rigidbody:
   m_ObjectHideFlags: 0
