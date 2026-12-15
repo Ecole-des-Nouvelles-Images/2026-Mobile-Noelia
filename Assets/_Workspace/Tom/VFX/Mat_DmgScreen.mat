@@ -37,7 +37,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _VignettePower: 2.96
+    - _VignettePower: 14.83
     m_Colors:
     - _BaseColor: {r: 2.5638294, g: 0.04026957, b: 0, a: 1}
   m_BuildTextureStacks: []

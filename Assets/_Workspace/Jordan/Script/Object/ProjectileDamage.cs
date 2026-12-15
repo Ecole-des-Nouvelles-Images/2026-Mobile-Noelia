@@ -12,11 +12,17 @@ public class ProjectileDamage : MonoBehaviour
     private void Awake()
     {
         _splineAnimate = GetComponent<SplineAnimate>();
-        _scoreManager = FindFirstObjectByType<ScoreManager>();
+    }
+
+    public void SetScoreManager(ScoreManager scoreManager)
+    {
+        _scoreManager = scoreManager;
     }
 
     private void OnEnable()
     {
+        _hasResolved = false;
+
         if (_splineAnimate != null)
             _splineAnimate.Completed += OnProjectileCompleted;
     }
@@ -39,9 +45,11 @@ public class ProjectileDamage : MonoBehaviour
             _hasResolved = true;
 
             _playerHealth.TakeDamage();
-            _scoreManager.ResetCombo();
 
-            Destroy(gameObject);
+            if (_scoreManager != null)
+                _scoreManager.ResetCombo();
+
+            gameObject.SetActive(false);
         }
     }
 
@@ -52,8 +60,9 @@ public class ProjectileDamage : MonoBehaviour
 
         _hasResolved = true;
 
-        _scoreManager.RegisterDodge();
+        if (_scoreManager != null)
+            _scoreManager.RegisterDodge();
 
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 }

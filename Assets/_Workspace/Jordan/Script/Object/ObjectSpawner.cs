@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.Splines;
+using System.Collections.Generic;
 
 public class ObjectSpawner : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class ObjectSpawner : MonoBehaviour
 
     [Header("Projectile")]
     [SerializeField] private GameObject _projectilePrefab;
+
+    [Header("Object Pooling")]
+    [SerializeField] private int _poolSize = 10;
 
     [Header("Spline")]
     [SerializeField] private SplineContainer _splineR;
@@ -25,18 +29,45 @@ public class ObjectSpawner : MonoBehaviour
     [Header("Difficulty Thresholds")]
     [SerializeField] private float[] _difficultyThresholds;
 
+    private List<GameObject> _projectilePool = new List<GameObject>();
+
     private float _projectileSpeedMultiplier = 1f;
     private float _actualProjectileSpeed;
     private int _currentThreshold;
-
     private float _spawnTimer;
 
     private PlayerProgression _playerProgression;
+    private ScoreManager _scoreManager;
 
     private void Awake()
     {
         _playerProgression = GetComponentInParent<PlayerProgression>();
+        _scoreManager = FindFirstObjectByType<ScoreManager>();
+
         _actualProjectileSpeed = _projectileSpeed;
+
+        CreatePool();
+    }
+
+    private void CreatePool()
+    {
+        for (int i = 0; i < _poolSize; i++)
+        {
+            GameObject projectile = Instantiate(
+                _projectilePrefab,
+                transform.position,
+                Quaternion.identity
+            );
+
+            projectile.SetActive(false);
+
+            ProjectileDamage projectileDamage =
+                projectile.GetComponent<ProjectileDamage>();
+
+            projectileDamage.SetScoreManager(_scoreManager);
+
+            _projectilePool.Add(projectile);
+        }
     }
 
     private void Update()
@@ -55,11 +86,13 @@ public class ObjectSpawner : MonoBehaviour
     private void UpdateProjectileSpeed()
     {
         _actualProjectileSpeed = _projectileSpeed * _projectileSpeedMultiplier;
-        
+
         if (_actualProjectileSpeed >= _speedLimitation)
             _actualProjectileSpeed = _speedLimitation;
-        
-        if (_currentThreshold < _difficultyThresholds.Length && _playerProgression.Distance >= _difficultyThresholds[_currentThreshold] && _actualProjectileSpeed < _speedLimitation)
+
+        if (_currentThreshold < _difficultyThresholds.Length &&
+            _playerProgression.Distance >= _difficultyThresholds[_currentThreshold] &&
+            _actualProjectileSpeed < _speedLimitation)
         {
             _projectileSpeedMultiplier += _speedMultiplierAugmentation;
             _currentThreshold++;
@@ -68,24 +101,45 @@ public class ObjectSpawner : MonoBehaviour
 
     private void SpawnProjectile()
     {
-        int randomIndex = Random.Range(0, _spawnPoints.Length);
-        Transform spawnPoint = _spawnPoints[randomIndex];
+        GameObject projectile = GetAvailableProjectile();
 
-        GameObject projectile = Instantiate(_projectilePrefab, spawnPoint.position, Quaternion.identity);
+        // Aucun projectile disponible dans le pool.
+        if (projectile == null)
+            return;
+
+        int randomIndex = Random.Range(0, _spawnPoints.Length);
+
+        Transform spawnPoint = _spawnPoints[randomIndex];
 
         SplineContainer selectedSpline;
 
         if (randomIndex == 0)
             selectedSpline = _splineR;
-        
         else
             selectedSpline = _splineL;
-        
 
-        SplineAnimate splineAnimate = projectile.GetComponent<SplineAnimate>();
+        projectile.transform.position = spawnPoint.position;
+        projectile.transform.rotation = Quaternion.identity;
+
+        SplineAnimate splineAnimate =
+            projectile.GetComponent<SplineAnimate>();
 
         splineAnimate.Container = selectedSpline;
         splineAnimate.MaxSpeed = _actualProjectileSpeed;
+
+        projectile.SetActive(true);
+
         splineAnimate.Restart(true);
+    }
+
+    private GameObject GetAvailableProjectile()
+    {
+        foreach (GameObject projectile in _projectilePool)
+        {
+            if (!projectile.activeInHierarchy)
+                return projectile;
+        }
+
+        return null;
     }
 }
