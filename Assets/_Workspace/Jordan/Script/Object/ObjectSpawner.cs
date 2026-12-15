@@ -36,7 +36,6 @@ public class ObjectSpawner : MonoBehaviour
     private void Awake()
     {
         _playerProgression = GetComponentInParent<PlayerProgression>();
-
         _actualProjectileSpeed = _projectileSpeed;
     }
 
@@ -60,9 +59,7 @@ public class ObjectSpawner : MonoBehaviour
         if (_actualProjectileSpeed >= _speedLimitation)
             _actualProjectileSpeed = _speedLimitation;
         
-        if (_currentThreshold < _difficultyThresholds.Length &&
-            _playerProgression.Distance >= _difficultyThresholds[_currentThreshold] &&
-            _actualProjectileSpeed < _speedLimitation)
+        if (_currentThreshold < _difficultyThresholds.Length && _playerProgression.Distance >= _difficultyThresholds[_currentThreshold] && _actualProjectileSpeed < _speedLimitation)
         {
             _projectileSpeedMultiplier += _speedMultiplierAugmentation;
             _currentThreshold++;
@@ -79,13 +76,11 @@ public class ObjectSpawner : MonoBehaviour
         SplineContainer selectedSpline;
 
         if (randomIndex == 0)
-        {
             selectedSpline = _splineR;
-        }
+        
         else
-        {
             selectedSpline = _splineL;
-        }
+        
 
         SplineAnimate splineAnimate = projectile.GetComponent<SplineAnimate>();
 

@@ -54,10 +54,7 @@ public class PlayerController : MonoBehaviour
     {
         get
         {
-            return _isGrounded &&
-                   !_isSliding &&
-                   !_jumpRequested &&
-                   !_isDead;
+            return _isGrounded && !_isSliding && !_jumpRequested && !_isDead;
         }
     }
 
@@ -72,7 +69,6 @@ public class PlayerController : MonoBehaviour
         _originalColliderRadius = _capsuleCollider.radius;
         _originalColliderCenter = _capsuleCollider.center;
         _tiltPivot = transform.Find("TiltPivot");
-
         _originalTiltPosition = _tiltPivot.localPosition;
         _targetTiltPosition = _originalTiltPosition;
     }
@@ -101,9 +97,8 @@ public class PlayerController : MonoBehaviour
             Touch touch = Input.GetTouch(0);
 
             if (touch.phase == UnityEngine.TouchPhase.Began)
-            {
                 _touchStartPosition = touch.position;
-            }
+            
 
             if (touch.phase == UnityEngine.TouchPhase.Ended)
             {
@@ -113,23 +108,11 @@ public class PlayerController : MonoBehaviour
                 {
                     if (Mathf.Abs(swipeDelta.y) > Mathf.Abs(swipeDelta.x))
                     {
-                        // Saut
-                        if (swipeDelta.y > 0 &&
-                            _isGrounded &&
-                            !_swipeController.IsTilting &&
-                            !_isSliding)
-                        {
+                        if (swipeDelta.y > 0 && _isGrounded && !_swipeController.IsTilting && !_isSliding)
                             _jumpRequested = true;
-                        }
-
-                        // Accroupissement
-                        else if (swipeDelta.y < 0 &&
-                                 _isGrounded &&
-                                 !_swipeController.IsTilting &&
-                                 !_jumpRequested)
-                        {
+                        
+                        else if (swipeDelta.y < 0 && _isGrounded && !_swipeController.IsTilting && !_jumpRequested)
                             StartSlide();
-                        }
                     }
                 }
             }
@@ -138,18 +121,13 @@ public class PlayerController : MonoBehaviour
 
     private void StartSlide()
     {
-        if (_isSliding ||
-            !_isGrounded ||
-            _swipeController.IsTilting ||
-            _jumpRequested)
-        {
+        if (_isSliding || !_isGrounded || _swipeController.IsTilting || _jumpRequested)
             return;
-        }
+        
 
         _isSliding = true;
         _slideTimer = _slideDuration;
-
-        // Réduction du collider
+        
         _capsuleCollider.height = _slideHeight;
         _capsuleCollider.radius = _slideRadius;
 
@@ -158,10 +136,7 @@ public class PlayerController : MonoBehaviour
             _originalColliderCenter.y - (_originalColliderHeight - _slideHeight) / 2f,
             _originalColliderCenter.z
         );
-
-        // Déplacement du TiltPivot vers le bas
-        _targetTiltPosition = _originalTiltPosition +
-                              Vector3.down * _cameraSlideHeight;
+        _targetTiltPosition = _originalTiltPosition + Vector3.down * _cameraSlideHeight;
     }
 
     private void UpdateSlide()
@@ -174,24 +149,18 @@ public class PlayerController : MonoBehaviour
         if (_slideTimer <= 0f)
         {
             _isSliding = false;
-
-            // Restauration du collider
+            
             _capsuleCollider.height = _originalColliderHeight;
             _capsuleCollider.radius = _originalColliderRadius;
             _capsuleCollider.center = _originalColliderCenter;
-
-            // Retour du TiltPivot à sa position initiale
+            
             _targetTiltPosition = _originalTiltPosition;
         }
     }
 
     private void UpdateTiltPivotPosition()
     {
-        _tiltPivot.localPosition = Vector3.Lerp(
-            _tiltPivot.localPosition,
-            _targetTiltPosition,
-            Time.deltaTime * _slideSpeed
-        );
+        _tiltPivot.localPosition = Vector3.Lerp(_tiltPivot.localPosition, _targetTiltPosition, Time.deltaTime * _slideSpeed);
     }
 
     private void FixedUpdate()
@@ -200,13 +169,10 @@ public class PlayerController : MonoBehaviour
             return;
 
         float verticalSpeed = _rb.linearVelocity.y;
-
-        // Saut
+        
         if (_jumpRequested)
         {
-            if (_isGrounded &&
-                !_swipeController.IsTilting &&
-                !_isSliding)
+            if (_isGrounded && !_swipeController.IsTilting && !_isSliding)
             {
                 verticalSpeed = _jumpForce;
                 _isGrounded = false;
@@ -214,12 +180,7 @@ public class PlayerController : MonoBehaviour
 
             _jumpRequested = false;
         }
-
-        _rb.linearVelocity = new Vector3(
-            0f,
-            verticalSpeed,
-            _playerProgression.ActualSpeed
-        );
+        _rb.linearVelocity = new Vector3(0f, verticalSpeed, _playerProgression.ActualSpeed);
     }
 
     private void OnCollisionStay(Collision collision)

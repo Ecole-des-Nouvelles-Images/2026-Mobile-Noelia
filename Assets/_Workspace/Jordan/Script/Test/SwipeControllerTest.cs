@@ -27,9 +27,8 @@ public class SwipeControllerTest : MonoBehaviour
     private void Start()
     {
         if (_tiltPivot != null)
-        {
             _initialRotation = _tiltPivot.localRotation;
-        }
+        
 
         _leftIndicator.color = _inactiveColor;
         _rightIndicator.color = _inactiveColor;
@@ -40,9 +39,8 @@ public class SwipeControllerTest : MonoBehaviour
         HandleSwipe();
 
         if (_tiltTimer > 0f)
-        {
             _tiltTimer -= Time.deltaTime;
-        }
+        
         else
         {
             _targetRotation = 0f;
@@ -54,14 +52,8 @@ public class SwipeControllerTest : MonoBehaviour
         // Rotation uniquement si un TiltPivot est assigné
         if (_tiltPivot != null)
         {
-            Quaternion targetRotation = _initialRotation *
-                Quaternion.Euler(0f, 0f, _targetRotation);
-
-            _tiltPivot.localRotation = Quaternion.Lerp(
-                _tiltPivot.localRotation,
-                targetRotation,
-                Time.deltaTime * _rotationSpeed
-            );
+            Quaternion targetRotation = _initialRotation * Quaternion.Euler(0f, 0f, _targetRotation);
+            _tiltPivot.localRotation = Quaternion.Lerp(_tiltPivot.localRotation, targetRotation, Time.deltaTime * _rotationSpeed);
         }
     }
 
@@ -89,7 +81,6 @@ public class SwipeControllerTest : MonoBehaviour
                 {
                     // Swipe vers la droite
                     _targetRotation = -_maxRotation;
-
                     _rightIndicator.color = _activeColor;
                     _leftIndicator.color = _inactiveColor;
                 }
@@ -97,11 +88,9 @@ public class SwipeControllerTest : MonoBehaviour
                 {
                     // Swipe vers la gauche
                     _targetRotation = _maxRotation;
-
                     _leftIndicator.color = _activeColor;
                     _rightIndicator.color = _inactiveColor;
                 }
-
                 _tiltTimer = _tiltDuration;
             }
         }

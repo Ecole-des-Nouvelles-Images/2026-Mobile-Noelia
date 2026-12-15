@@ -24,8 +24,7 @@ public class SwipeController : MonoBehaviour
     {
         get
         {
-            return _tiltTimer > 0f ||
-                   Quaternion.Angle(_tiltPivot.localRotation, _initialRotation) > 1f;
+            return _tiltTimer > 0f || Quaternion.Angle(_tiltPivot.localRotation, _initialRotation) > 1f;
         }
     }
 
@@ -44,22 +43,14 @@ public class SwipeController : MonoBehaviour
         HandleSwipe();
 
         if (_tiltTimer > 0f)
-        {
             _tiltTimer -= Time.deltaTime;
-        }
+        
         else
-        {
             _targetRotation = 0f;
-        }
+        
+        Quaternion targetRotation = _initialRotation * Quaternion.Euler(0f, 0f, _targetRotation);
 
-        Quaternion targetRotation = _initialRotation *
-                                    Quaternion.Euler(0f, 0f, _targetRotation);
-
-        _tiltPivot.localRotation = Quaternion.Lerp(
-            _tiltPivot.localRotation,
-            targetRotation,
-            Time.deltaTime * _rotationSpeed
-        );
+        _tiltPivot.localRotation = Quaternion.Lerp(_tiltPivot.localRotation, targetRotation, Time.deltaTime * _rotationSpeed);
     }
 
     private void HandleSwipe()
@@ -70,9 +61,8 @@ public class SwipeController : MonoBehaviour
         var touch = Touchscreen.current.primaryTouch;
 
         if (touch.press.wasPressedThisFrame)
-        {
             _touchStartPosition = touch.position.ReadValue();
-        }
+        
 
         if (touch.press.wasReleasedThisFrame)
         {
@@ -84,9 +74,7 @@ public class SwipeController : MonoBehaviour
                 if (!_playerController.CanTilt || IsTilting)
                     return;
 
-                _targetRotation = swipeDistance > 0f
-                    ? -_maxRotation
-                    : _maxRotation;
+                _targetRotation = swipeDistance > 0f ? -_maxRotation : _maxRotation;
 
                 _tiltTimer = _tiltDuration;
             }

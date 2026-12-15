@@ -26,24 +26,18 @@ public class HeadbobArms : MonoBehaviour
 
     private void Start()
     {
-        // La lampe doit être enfant direct de la caméra.
         cameraTransform = transform.parent;
 
         if (cameraTransform == null)
         {
-            Debug.LogError(
-                "FlashlightSway : aucun parent caméra trouvé.", this);
             enabled = false;
             return;
         }
-
-        // Le joueur est supposé être parent de la caméra.
+        
         playerTransform = cameraTransform.parent;
 
         if (playerTransform == null)
         {
-            Debug.LogError(
-                "FlashlightSway : aucun parent joueur trouvé.", this);
             enabled = false;
             return;
         }
@@ -62,80 +56,36 @@ public class HeadbobArms : MonoBehaviour
             return;
 
         float dt = Mathf.Max(Time.deltaTime, 0.0001f);
+        
+        Vector3 cameraDelta = cameraTransform.localPosition - previousCameraPosition;
 
-        // Déplacement de la caméra : récupère le head bob.
-        Vector3 cameraDelta =
-            cameraTransform.localPosition - previousCameraPosition;
-
-        Vector3 targetPosition = initialLocalPosition + new Vector3(
-            -cameraDelta.x * horizontalResponse * positionAmount,
-            -cameraDelta.y * verticalResponse * positionAmount,
-            0f
-        );
-
-        // Variation de la rotation verticale de la caméra.
+        Vector3 targetPosition = initialLocalPosition + new Vector3(-cameraDelta.x * horizontalResponse * positionAmount, -cameraDelta.y * verticalResponse * positionAmount, 0f);
+        
         Vector3 currentCameraEuler = cameraTransform.localEulerAngles;
         Vector3 previousCameraEuler = previousCameraRotation.eulerAngles;
 
-        float deltaX = Mathf.DeltaAngle(
-            previousCameraEuler.x,
-            currentCameraEuler.x
-        );
+        float deltaX = Mathf.DeltaAngle(previousCameraEuler.x, currentCameraEuler.x);
 
-        float deltaZ = Mathf.DeltaAngle(
-            previousCameraEuler.z,
-            currentCameraEuler.z
-        );
+        float deltaZ = Mathf.DeltaAngle(previousCameraEuler.z, currentCameraEuler.z);
+        
+        float deltaY = Mathf.DeltaAngle(previousPlayerYaw, playerTransform.eulerAngles.y);
+        
+        Quaternion localTargetRotation = initialLocalRotation * Quaternion.Euler(-deltaX * rotationAmount, 0f, -deltaZ * rotationAmount);
+        
+        Quaternion worldYawOffset = Quaternion.AngleAxis(-deltaY * rotationAmount, Vector3.up);
+        
+        Quaternion targetWorldRotation = worldYawOffset * cameraTransform.rotation * localTargetRotation;
 
-        // Variation de la rotation horizontale du joueur.
-        float deltaY = Mathf.DeltaAngle(
-            previousPlayerYaw,
-            playerTransform.eulerAngles.y
-        );
+        Quaternion targetLocalRotation = Quaternion.Inverse(cameraTransform.rotation) * targetWorldRotation;
 
-        // Retard vertical et latéral en rotation locale.
-        Quaternion localTargetRotation =
-            initialLocalRotation * Quaternion.Euler(
-                -deltaX * rotationAmount,
-                0f,
-                -deltaZ * rotationAmount
-            );
+        float positionBlend = 1f - Mathf.Exp(-positionSmoothness * dt);
 
-        // Retard horizontal autour du Y GLOBAL de Unity.
-        Quaternion worldYawOffset = Quaternion.AngleAxis(
-            -deltaY * rotationAmount,
-            Vector3.up
-        );
+        float rotationBlend = 1f - Mathf.Exp(-rotationSmoothness * dt);
 
-        // Conversion de la cible monde vers l'espace local de la caméra.
-        Quaternion targetWorldRotation =
-            worldYawOffset *
-            cameraTransform.rotation *
-            localTargetRotation;
+        transform.localPosition = Vector3.Lerp(transform.localPosition, targetPosition, positionBlend);
 
-        Quaternion targetLocalRotation =
-            Quaternion.Inverse(cameraTransform.rotation) *
-            targetWorldRotation;
-
-        float positionBlend =
-            1f - Mathf.Exp(-positionSmoothness * dt);
-
-        float rotationBlend =
-            1f - Mathf.Exp(-rotationSmoothness * dt);
-
-        transform.localPosition = Vector3.Lerp(
-            transform.localPosition,
-            targetPosition,
-            positionBlend
-        );
-
-        transform.localRotation = Quaternion.Slerp(
-            transform.localRotation,
-            targetLocalRotation,
-            rotationBlend
-        );
-
-        // Mémorise les valeurs pour la prochaine frame.
+        transform.localRotation = Quaternion.Slerp(transform.localRotation, targetLocalRotation, rotationBlend);
+        
         previousCameraPosition = cameraTransform.localPosition;
         previousCameraRotation = cameraTransform.localRotation;
         previousPlayerYaw = playerTransform.eulerAngles.y;

@@ -92,7 +92,6 @@ public class PlayerHealth : MonoBehaviour
             return;
 
         _isDead = true;
-
         _onDeath.Invoke();
     }
 }

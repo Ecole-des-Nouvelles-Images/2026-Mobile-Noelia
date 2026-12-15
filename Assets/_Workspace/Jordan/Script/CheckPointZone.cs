@@ -7,8 +7,6 @@ public class CheckPointZone : MonoBehaviour
         PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
 
         if (playerHealth != null)
-        {
             playerHealth.ReachCheckpoint();
-        }
     }
 }

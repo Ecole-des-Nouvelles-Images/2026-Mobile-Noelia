@@ -45,9 +45,8 @@ public class ScoreManager : MonoBehaviour
         float distanceDifference = currentDistance - _previousDistance;
 
         if (distanceDifference > 0f)
-        {
             _score += distanceDifference * _scoreMultiplier * _currentComboMultiplier;
-        }
+        
 
         _previousDistance = currentDistance;
 
@@ -76,8 +75,6 @@ public class ScoreManager : MonoBehaviour
         _scoreText.text = "Score : " + Mathf.FloorToInt(_score);
 
         if (_comboText != null)
-        {
             _comboText.text = "x" + _currentComboMultiplier.ToString("0.0");
-        }
     }
 }
