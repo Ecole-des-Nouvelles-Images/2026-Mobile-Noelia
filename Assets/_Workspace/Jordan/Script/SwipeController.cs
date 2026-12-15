@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,10 +13,26 @@ public class SwipeController : MonoBehaviour
     [SerializeField] private float _rotationSpeed;
     [SerializeField] private float _tiltDuration;
 
+    private PlayerController _playerController;
+
     private Quaternion _initialRotation;
     private Vector2 _touchStartPosition;
     private float _targetRotation;
     private float _tiltTimer;
+
+    public bool IsTilting
+    {
+        get
+        {
+            return _tiltTimer > 0f ||
+                   Quaternion.Angle(_tiltPivot.localRotation, _initialRotation) > 1f;
+        }
+    }
+
+    private void Awake()
+    {
+        _playerController = GetComponent<PlayerController>();
+    }
 
     private void Start()
     {
@@ -34,9 +51,15 @@ public class SwipeController : MonoBehaviour
         {
             _targetRotation = 0f;
         }
-        Quaternion targetRotation = _initialRotation * Quaternion.Euler(0f, 0f, _targetRotation);
 
-        _tiltPivot.localRotation = Quaternion.Lerp(_tiltPivot.localRotation, targetRotation, Time.deltaTime * _rotationSpeed);
+        Quaternion targetRotation = _initialRotation *
+                                    Quaternion.Euler(0f, 0f, _targetRotation);
+
+        _tiltPivot.localRotation = Quaternion.Lerp(
+            _tiltPivot.localRotation,
+            targetRotation,
+            Time.deltaTime * _rotationSpeed
+        );
     }
 
     private void HandleSwipe()
@@ -54,12 +77,16 @@ public class SwipeController : MonoBehaviour
         if (touch.press.wasReleasedThisFrame)
         {
             Vector2 touchEndPosition = touch.position.ReadValue();
-
             float swipeDistance = touchEndPosition.x - _touchStartPosition.x;
 
             if (Mathf.Abs(swipeDistance) >= _minimumSwipeDistance)
             {
-                _targetRotation = swipeDistance > 0f ? -_maxRotation : _maxRotation;
+                if (!_playerController.CanTilt || IsTilting)
+                    return;
+
+                _targetRotation = swipeDistance > 0f
+                    ? -_maxRotation
+                    : _maxRotation;
 
                 _tiltTimer = _tiltDuration;
             }

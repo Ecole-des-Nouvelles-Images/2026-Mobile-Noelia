@@ -4,18 +4,33 @@ using UnityEngine;
 public class ScoreManager : MonoBehaviour
 {
     [Header("Score")]
-    [SerializeField] private float _scoreMultiplier;
+    [SerializeField] private float _scoreMultiplier = 10f;
+
+    [Header("Combo")]
+    [SerializeField] private float _comboIncrease = 0.5f;
+    [SerializeField] private float _maxComboMultiplier = 4f;
 
     [Header("UI")]
     [SerializeField] private TMP_Text _scoreText;
+    [SerializeField] private TMP_Text _comboText;
 
     private PlayerProgression _playerProgression;
 
-    private int _score;
+    private float _score;
+    private float _previousDistance;
+
+    private int _consecutiveDodges;
+    private float _currentComboMultiplier = 1f;
 
     private void Awake()
     {
         _playerProgression = FindFirstObjectByType<PlayerProgression>();
+    }
+
+    private void Start()
+    {
+        _previousDistance = _playerProgression.Distance;
+        UpdateUI();
     }
 
     private void Update()
@@ -25,7 +40,44 @@ public class ScoreManager : MonoBehaviour
 
     private void UpdateScore()
     {
-        _score = Mathf.FloorToInt(_playerProgression.Distance * _scoreMultiplier);
-        _scoreText.text = "Score : " + _score;
+        float currentDistance = _playerProgression.Distance;
+
+        float distanceDifference = currentDistance - _previousDistance;
+
+        if (distanceDifference > 0f)
+        {
+            _score += distanceDifference * _scoreMultiplier * _currentComboMultiplier;
+        }
+
+        _previousDistance = currentDistance;
+
+        UpdateUI();
+    }
+
+    public void RegisterDodge()
+    {
+        _consecutiveDodges++;
+
+        _currentComboMultiplier = Mathf.Min(1f + _consecutiveDodges * _comboIncrease, _maxComboMultiplier);
+
+        UpdateUI();
+    }
+
+    public void ResetCombo()
+    {
+        _consecutiveDodges = 0;
+        _currentComboMultiplier = 1f;
+
+        UpdateUI();
+    }
+
+    private void UpdateUI()
+    {
+        _scoreText.text = "Score : " + Mathf.FloorToInt(_score);
+
+        if (_comboText != null)
+        {
+            _comboText.text = "x" + _currentComboMultiplier.ToString("0.0");
+        }
     }
 }

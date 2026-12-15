@@ -14,17 +14,14 @@ public class Generator : MonoBehaviour
     [Header("Generation Settings")]
     [SerializeField] private float _generationDistance = 25f;
     [SerializeField] private float _cleanupDistance = 50f;
-
-    // Liste des portions générées
+    
     private List<GameObject> _generatedPlatforms = new List<GameObject>();
-
-    // Indique si le générateur est correctement configuré
+    
     private bool _isReady;
 
 
     private void Start()
     {
-        // Vérifie les références nécessaires
         if (_player == null || _nextSpawnPoint == null)
         {
             Debug.LogError("CityGenerator : référence manquante !");
@@ -37,8 +34,7 @@ public class Generator : MonoBehaviour
             return;
         }
         _isReady = true;
-
-        // Génère les premières portions de terrain
+        
         for (int i = 0; i < _initialPlatforms; i++)
         {
             if (!GeneratePlatform())
@@ -54,8 +50,7 @@ public class Generator : MonoBehaviour
 
         // Calcule la distance entre le joueur et le prochain point de génération
         float distanceToSpawn = Vector3.Dot(_nextSpawnPoint.position - _player.position, _nextSpawnPoint.forward);
-
-        // Génère du terrain lorsque le joueur approche du prochain point
+        
         while (distanceToSpawn <= _generationDistance)
         {
             if (!GeneratePlatform())
@@ -70,7 +65,6 @@ public class Generator : MonoBehaviour
 
     private bool GeneratePlatform()
     {
-        // Choisit un prefab aléatoire
         GameObject randomPlatform = _platformPrefabs[Random.Range(0, _platformPrefabs.Count)];
 
         if (randomPlatform == null)
@@ -78,11 +72,9 @@ public class Generator : MonoBehaviour
             Debug.LogError("CityGenerator : un prefab est manquant !");
             return false;
         }
-
-        // Instancie la nouvelle portion au prochain point de génération
+        
         GameObject newPlatform = Instantiate(randomPlatform, _nextSpawnPoint.position, _nextSpawnPoint.rotation);
-
-        // Récupère le point de sortie de la nouvelle portion
+        
         Transform endPoint = newPlatform.transform.Find("EndPoint");
 
         if (endPoint == null)
@@ -92,11 +84,9 @@ public class Generator : MonoBehaviour
             Destroy(newPlatform);
             return false;
         }
-
-        // Enregistre la portion générée
+        
         _generatedPlatforms.Add(newPlatform);
-
-        // Le prochain terrain sera généré à partir de cette sortie
+        
         _nextSpawnPoint = endPoint;
 
         return true;
@@ -105,7 +95,6 @@ public class Generator : MonoBehaviour
 
     private void RemoveOldPlatforms()
     {
-        // Vérifie les portions générées les plus anciennes
         while (_generatedPlatforms.Count > 0)
         {
             GameObject oldestPlatform = _generatedPlatforms[0];
@@ -117,14 +106,12 @@ public class Generator : MonoBehaviour
                 _generatedPlatforms.RemoveAt(0);
                 continue;
             }
-
-            // Vérifie si le joueur a suffisamment dépassé cette portion
+            
             float distanceBehind = Vector3.Dot(_player.position - endPoint.position, endPoint.forward);
 
             if (distanceBehind <= _cleanupDistance)
                 break;
-
-            // Supprime la portion devenue inutile
+            
             Destroy(oldestPlatform);
             _generatedPlatforms.RemoveAt(0);
         }
