@@ -3,7 +3,6 @@ using UnityEngine.Splines;
 
 public class ProjectileDamage : MonoBehaviour
 {
-    private PlayerHealth _playerHealth;
     private ScoreManager _scoreManager;
     private SplineAnimate _splineAnimate;
 
@@ -13,7 +12,7 @@ public class ProjectileDamage : MonoBehaviour
     {
         _splineAnimate = GetComponent<SplineAnimate>();
     }
-
+    
     public void SetScoreManager(ScoreManager scoreManager)
     {
         _scoreManager = scoreManager;
@@ -32,27 +31,27 @@ public class ProjectileDamage : MonoBehaviour
         if (_splineAnimate != null)
             _splineAnimate.Completed -= OnProjectileCompleted;
     }
-
+    
     private void OnTriggerEnter(Collider other)
     {
         if (_hasResolved)
             return;
 
-        _playerHealth = other.GetComponentInParent<PlayerHealth>();
+        PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
 
-        if (_playerHealth != null)
-        {
-            _hasResolved = true;
+        if (playerHealth == null)
+            return;
 
-            _playerHealth.TakeDamage();
+        _hasResolved = true;
 
-            if (_scoreManager != null)
-                _scoreManager.ResetCombo();
+        playerHealth.TakeDamage();
 
-            gameObject.SetActive(false);
-        }
+        if (_scoreManager != null)
+            _scoreManager.ResetCombo();
+
+        gameObject.SetActive(false);
     }
-
+    
     private void OnProjectileCompleted()
     {
         if (_hasResolved)

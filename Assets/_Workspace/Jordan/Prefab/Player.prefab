@@ -599,7 +599,7 @@ MonoBehaviour:
   _minimumSwipeDistance: 50
   _tiltPivot: {fileID: 4883622867244299027}
   _maxRotation: 25
-  _rotationSpeed: 5
+  _rotationSpeed: 20
   _tiltDuration: 0.4
 --- !u!114 &6410358199870704206
 MonoBehaviour:
@@ -873,6 +873,7 @@ MonoBehaviour:
   - {fileID: 8578647404028041732}
   - {fileID: 5582562658639805685}
   _projectilePrefab: {fileID: 4911281077240898553, guid: 9283dea6aeaeb6f4ebd9f93c359e1583, type: 3}
+  _poolSize: 10
   _splineR: {fileID: 8799402938825676519}
   _splineL: {fileID: 4136378427299392378}
   _spawnInterval: 2

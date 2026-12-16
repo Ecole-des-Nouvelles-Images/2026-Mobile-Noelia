@@ -1,15 +1,8 @@
 
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Input")]
-    [SerializeField] private InputActionReference _jump;
-
-    [Header("Jump")]
-    [SerializeField] private float _jumpForce = 7f;
-
     [Header("Ground Check")]
     [SerializeField] private float _groundNormalThreshold = 0.5f;
 
@@ -19,18 +12,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _slideRadius = 0.25f;
     [SerializeField] private float _slideSpeed = 8f;
     [SerializeField] private float _cameraSlideHeight = 0.5f;
-    
+
     [Header("Touch Input")]
     [SerializeField] private float _minimumSwipeDistance = 50f;
 
-    private Vector2 _touchStartPosition;
-
     private bool _isGrounded;
-    private bool _jumpRequested;
     private bool _isDead;
     private bool _isSliding;
-    private Transform _tiltPivot;
 
+    private Transform _tiltPivot;
     private float _slideTimer;
 
     private float _originalColliderHeight;
@@ -45,16 +35,13 @@ public class PlayerController : MonoBehaviour
     private PlayerProgression _playerProgression;
     private SwipeController _swipeController;
 
-    private int _coins;
-
-    public int Coins => _coins;
-    public float Distance => _playerProgression.Distance;
+    public float MinimumSwipeDistance => _minimumSwipeDistance;
 
     public bool CanTilt
     {
         get
         {
-            return _isGrounded && !_isSliding && !_jumpRequested && !_isDead;
+            return _isGrounded && !_isSliding && !_isDead;
         }
     }
 
@@ -68,77 +55,42 @@ public class PlayerController : MonoBehaviour
         _originalColliderHeight = _capsuleCollider.height;
         _originalColliderRadius = _capsuleCollider.radius;
         _originalColliderCenter = _capsuleCollider.center;
+
         _tiltPivot = transform.Find("TiltPivot");
         _originalTiltPosition = _tiltPivot.localPosition;
         _targetTiltPosition = _originalTiltPosition;
     }
 
-    private void OnEnable()
-    {
-        _jump.action.Enable();
-    }
-
-    private void OnDisable()
-    {
-        _jump.action.Disable();
-    }
-
     private void Update()
     {
-        HandleTouchInput();
         UpdateSlide();
         UpdateTiltPivotPosition();
     }
 
-    private void HandleTouchInput()
+    // Reçoit une demande de glissade envoyée par le SwipeController.
+    public void RequestSlide()
     {
-        if (Input.touchCount > 0)
-        {
-            Touch touch = Input.GetTouch(0);
+        if (_isSliding || !_isGrounded || _swipeController.IsTilting)
+            return;
 
-            if (touch.phase == UnityEngine.TouchPhase.Began)
-                _touchStartPosition = touch.position;
-            
-
-            if (touch.phase == UnityEngine.TouchPhase.Ended)
-            {
-                Vector2 swipeDelta = touch.position - _touchStartPosition;
-
-                if (swipeDelta.magnitude >= _minimumSwipeDistance)
-                {
-                    if (Mathf.Abs(swipeDelta.y) > Mathf.Abs(swipeDelta.x))
-                    {
-                        if (swipeDelta.y > 0 && _isGrounded && !_swipeController.IsTilting && !_isSliding)
-                            _jumpRequested = true;
-                        
-                        else if (swipeDelta.y < 0 && _isGrounded && !_swipeController.IsTilting && !_jumpRequested)
-                            StartSlide();
-                    }
-                }
-            }
-        }
+        StartSlide();
     }
 
+    // Initialise la glissade et adapte le collider du joueur.
     private void StartSlide()
     {
-        if (_isSliding || !_isGrounded || _swipeController.IsTilting || _jumpRequested)
-            return;
-        
-
         _isSliding = true;
         _slideTimer = _slideDuration;
-        
+
         _capsuleCollider.height = _slideHeight;
         _capsuleCollider.radius = _slideRadius;
 
-        _capsuleCollider.center = new Vector3(
-            _originalColliderCenter.x,
-            _originalColliderCenter.y - (_originalColliderHeight - _slideHeight) / 2f,
-            _originalColliderCenter.z
-        );
+        _capsuleCollider.center = new Vector3(_originalColliderCenter.x, _originalColliderCenter.y - (_originalColliderHeight - _slideHeight) / 2f, _originalColliderCenter.z);
+
         _targetTiltPosition = _originalTiltPosition + Vector3.down * _cameraSlideHeight;
     }
 
+    // Termine la glissade et restaure le collider initial.
     private void UpdateSlide()
     {
         if (!_isSliding)
@@ -149,15 +101,16 @@ public class PlayerController : MonoBehaviour
         if (_slideTimer <= 0f)
         {
             _isSliding = false;
-            
+
             _capsuleCollider.height = _originalColliderHeight;
             _capsuleCollider.radius = _originalColliderRadius;
             _capsuleCollider.center = _originalColliderCenter;
-            
+
             _targetTiltPosition = _originalTiltPosition;
         }
     }
 
+    // Déplace progressivement le TiltPivot pendant la glissade.
     private void UpdateTiltPivotPosition()
     {
         _tiltPivot.localPosition = Vector3.Lerp(_tiltPivot.localPosition, _targetTiltPosition, Time.deltaTime * _slideSpeed);
@@ -168,21 +121,10 @@ public class PlayerController : MonoBehaviour
         if (_isDead)
             return;
 
-        float verticalSpeed = _rb.linearVelocity.y;
-        
-        if (_jumpRequested)
-        {
-            if (_isGrounded && !_swipeController.IsTilting && !_isSliding)
-            {
-                verticalSpeed = _jumpForce;
-                _isGrounded = false;
-            }
-
-            _jumpRequested = false;
-        }
-        _rb.linearVelocity = new Vector3(0f, verticalSpeed, _playerProgression.ActualSpeed);
+        _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y, _playerProgression.ActualSpeed);
     }
 
+    // Vérifie si le joueur touche une surface qui peut le soutenir.
     private void OnCollisionStay(Collision collision)
     {
         foreach (ContactPoint contact in collision.contacts)

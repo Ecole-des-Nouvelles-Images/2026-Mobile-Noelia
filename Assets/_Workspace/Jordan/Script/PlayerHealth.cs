@@ -1,7 +1,7 @@
+
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -24,6 +24,20 @@ public class PlayerHealth : MonoBehaviour
 
     private void Start()
     {
+        InitializeHealth();
+    }
+
+    private void Update()
+    {
+        if (_isDead)
+            return;
+
+        UpdateHealthDrain();
+        UpdateHealthUI();
+    }
+    
+    private void InitializeHealth()
+    {
         _currentHealth = _maxHealth;
 
         _healthSlider.minValue = 0f;
@@ -31,61 +45,40 @@ public class PlayerHealth : MonoBehaviour
 
         UpdateHealthUI();
     }
-
-    private void Update()
+    
+    private void UpdateHealthDrain()
     {
-        if (_isDead) return;
-        
         _currentHealth -= _healthDrainPerSecond * Time.deltaTime;
         _currentHealth = Mathf.Clamp(_currentHealth, 0f, _maxHealth);
-        
-        if (Keyboard.current != null && Keyboard.current.dKey.wasPressedThisFrame)
-        {
-            TakeDamage();
-        }
-
-        UpdateHealthUI();
-
-        if (_currentHealth <= 0f)
-        {
-            Die();
-        }
     }
-
+    
     public void TakeDamage()
     {
         if (_isDead)
             return;
 
         _currentHealth -= _damagePerHit;
-
         _currentHealth = Mathf.Clamp(_currentHealth, 0f, _maxHealth);
 
         UpdateHealthUI();
-
-        if (_currentHealth <= 0f)
-        {
-            Die();
-        }
     }
-
+    
     public void ReachCheckpoint()
     {
         if (_isDead)
             return;
 
         _currentHealth += _checkpointRecovery;
-
         _currentHealth = Mathf.Clamp(_currentHealth, 0f, _maxHealth);
 
         UpdateHealthUI();
     }
-
+    
     private void UpdateHealthUI()
     {
         _healthSlider.value = _currentHealth;
     }
-
+    
     private void Die()
     {
         if (_isDead)

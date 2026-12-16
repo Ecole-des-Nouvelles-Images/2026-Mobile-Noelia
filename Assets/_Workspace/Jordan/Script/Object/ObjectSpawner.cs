@@ -49,31 +49,30 @@ public class ObjectSpawner : MonoBehaviour
         CreatePool();
     }
 
+    private void Update()
+    {
+        UpdateProjectileSpeed();
+        UpdateSpawnTimer();
+    }
+    
     private void CreatePool()
     {
         for (int i = 0; i < _poolSize; i++)
         {
-            GameObject projectile = Instantiate(
-                _projectilePrefab,
-                transform.position,
-                Quaternion.identity
-            );
+            GameObject projectile = Instantiate(_projectilePrefab, transform.position,Quaternion.identity);
 
             projectile.SetActive(false);
 
-            ProjectileDamage projectileDamage =
-                projectile.GetComponent<ProjectileDamage>();
+            ProjectileDamage projectileDamage = projectile.GetComponent<ProjectileDamage>();
 
             projectileDamage.SetScoreManager(_scoreManager);
 
             _projectilePool.Add(projectile);
         }
     }
-
-    private void Update()
+    
+    private void UpdateSpawnTimer()
     {
-        UpdateProjectileSpeed();
-
         _spawnTimer += Time.deltaTime;
 
         if (_spawnTimer >= _spawnInterval)
@@ -83,6 +82,7 @@ public class ObjectSpawner : MonoBehaviour
         }
     }
 
+    // Augmente progressivement la vitesse des projectile.
     private void UpdateProjectileSpeed()
     {
         _actualProjectileSpeed = _projectileSpeed * _projectileSpeedMultiplier;
@@ -90,39 +90,43 @@ public class ObjectSpawner : MonoBehaviour
         if (_actualProjectileSpeed >= _speedLimitation)
             _actualProjectileSpeed = _speedLimitation;
 
-        if (_currentThreshold < _difficultyThresholds.Length &&
-            _playerProgression.Distance >= _difficultyThresholds[_currentThreshold] &&
-            _actualProjectileSpeed < _speedLimitation)
+        if (_currentThreshold < _difficultyThresholds.Length && _playerProgression.Distance >= _difficultyThresholds[_currentThreshold] && _actualProjectileSpeed < _speedLimitation)
         {
             _projectileSpeedMultiplier += _speedMultiplierAugmentation;
             _currentThreshold++;
         }
     }
-
+    
     private void SpawnProjectile()
     {
         GameObject projectile = GetAvailableProjectile();
-
-        // Aucun projectile disponible dans le pool.
+        
         if (projectile == null)
             return;
 
         int randomIndex = Random.Range(0, _spawnPoints.Length);
 
         Transform spawnPoint = _spawnPoints[randomIndex];
+        SplineContainer selectedSpline = GetSelectedSpline(randomIndex);
 
-        SplineContainer selectedSpline;
-
+        ConfigureProjectile(projectile, spawnPoint, selectedSpline);
+    }
+    
+    private SplineContainer GetSelectedSpline(int randomIndex)
+    {
         if (randomIndex == 0)
-            selectedSpline = _splineR;
-        else
-            selectedSpline = _splineL;
+            return _splineR;
 
+        return _splineL;
+    }
+
+    // met en place le projectile sur sa trajectoire.
+    private void ConfigureProjectile(GameObject projectile, Transform spawnPoint, SplineContainer selectedSpline)
+    {
         projectile.transform.position = spawnPoint.position;
         projectile.transform.rotation = Quaternion.identity;
 
-        SplineAnimate splineAnimate =
-            projectile.GetComponent<SplineAnimate>();
+        SplineAnimate splineAnimate = projectile.GetComponent<SplineAnimate>();
 
         splineAnimate.Container = selectedSpline;
         splineAnimate.MaxSpeed = _actualProjectileSpeed;
@@ -132,6 +136,7 @@ public class ObjectSpawner : MonoBehaviour
         splineAnimate.Restart(true);
     }
 
+    // Recherche un projectile actuellement inutilisé.
     private GameObject GetAvailableProjectile()
     {
         foreach (GameObject projectile in _projectilePool)
@@ -139,7 +144,6 @@ public class ObjectSpawner : MonoBehaviour
             if (!projectile.activeInHierarchy)
                 return projectile;
         }
-
         return null;
     }
 }

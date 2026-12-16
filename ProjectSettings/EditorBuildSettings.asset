@@ -6,9 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Workspace/Alexis/Alexis.unity
-    guid: 7f373123dc2b0de4b821710185f6ccc6
-  - enabled: 1
     path: Assets/Scenes/MenuPrincipal.unity
     guid: 1772bb22c80e26b42839830961aaeeb0
   - enabled: 1
