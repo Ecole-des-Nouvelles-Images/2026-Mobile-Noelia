@@ -1,20 +1,25 @@
-
+using System;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     [Header("Ground Check")]
-    [SerializeField] private float _groundNormalThreshold = 0.5f;
+    [SerializeField] private float _groundNormalThreshold;
 
     [Header("Slide")]
-    [SerializeField] private float _slideDuration = 1f;
-    [SerializeField] private float _slideHeight = 1f;
-    [SerializeField] private float _slideRadius = 0.25f;
-    [SerializeField] private float _slideSpeed = 8f;
-    [SerializeField] private float _cameraSlideHeight = 0.5f;
+    [SerializeField] private float _slideDuration;
+    [SerializeField] private float _slideHeight;
+    [SerializeField] private float _slideRadius;
+    [SerializeField] private float _slideSpeed;
+    [SerializeField] private float _cameraSlideHeight;
 
     [Header("Touch Input")]
-    [SerializeField] private float _minimumSwipeDistance = 50f;
+    [SerializeField] private float _minimumSwipeDistance;
+    [SerializeField] private PlayerPos _currentPos;
+    
+    [SerializeField] private float _rotationSpeed;
+    [SerializeField] private float _tiltDuration;
+    [SerializeField] private float _maxRotation;
 
     private bool _isGrounded;
     private bool _isDead;
@@ -33,7 +38,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody _rb;
     private CapsuleCollider _capsuleCollider;
     private PlayerProgression _playerProgression;
-    private SwipeController _swipeController;
+    public float _targetRotation;
+    public float _tiltTimer;
+    private Quaternion _initialRotation;
 
     public float MinimumSwipeDistance => _minimumSwipeDistance;
 
@@ -41,8 +48,13 @@ public class PlayerController : MonoBehaviour
     {
         get
         {
-            return _isGrounded && !_isSliding && !_isDead;
+            return !_isSliding && !_isDead;
         }
+    }
+
+    private void Start()
+    {
+        _initialRotation = _tiltPivot.localRotation;
     }
 
     private void Awake()
@@ -50,7 +62,6 @@ public class PlayerController : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
         _capsuleCollider = GetComponentInChildren<CapsuleCollider>();
         _playerProgression = GetComponent<PlayerProgression>();
-        _swipeController = GetComponent<SwipeController>();
 
         _originalColliderHeight = _capsuleCollider.height;
         _originalColliderRadius = _capsuleCollider.radius;
@@ -63,14 +74,14 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        UpdateTilt();
         UpdateSlide();
         UpdateTiltPivotPosition();
     }
-
-    // Reçoit une demande de glissade envoyée par le SwipeController.
+    
     public void RequestSlide()
     {
-        if (_isSliding || !_isGrounded || _swipeController.IsTilting)
+        if (_isSliding || !_isGrounded)
             return;
 
         StartSlide();
@@ -109,6 +120,23 @@ public class PlayerController : MonoBehaviour
             _targetTiltPosition = _originalTiltPosition;
         }
     }
+    
+    // Gère le retour du personnage à sa rotation initiale.
+    private void UpdateTilt()
+    {
+        if (_tiltTimer > 0f)
+            _tiltTimer -= Time.deltaTime;
+        else
+        {
+
+            _targetRotation = 0f;
+            TiltPlayer(PlayerPos.Middle);
+        }
+
+        Quaternion targetRotation = _initialRotation * Quaternion.Euler(0f, 0f, _targetRotation);
+
+        _tiltPivot.localRotation = Quaternion.Lerp(_tiltPivot.localRotation, targetRotation, Time.deltaTime * _rotationSpeed);
+    }
 
     // Déplace progressivement le TiltPivot pendant la glissade.
     private void UpdateTiltPivotPosition()
@@ -124,16 +152,16 @@ public class PlayerController : MonoBehaviour
         _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y, _playerProgression.ActualSpeed);
     }
 
-    // Vérifie si le joueur touche une surface qui peut le soutenir.
-    private void OnCollisionStay(Collision collision)
-    {
-        foreach (ContactPoint contact in collision.contacts)
-        {
-            if (contact.normal.y > _groundNormalThreshold)
-            {
-                _isGrounded = true;
-                return;
-            }
+    public void TiltPlayer(PlayerPos newPos) {
+        _currentPos = newPos;
+
+        if (newPos == PlayerPos.Left) {
+            _targetRotation = -_maxRotation;
         }
+        else if (newPos == PlayerPos.Right) {
+            _targetRotation = _maxRotation;
+        }
+        //_playerController._targetRotation = swipeDelta.x > 0f ? -_maxRotation : _maxRotation;
+        _tiltTimer = _tiltDuration;
     }
 }
