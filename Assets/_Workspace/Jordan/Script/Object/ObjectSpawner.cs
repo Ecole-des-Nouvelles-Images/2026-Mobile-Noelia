@@ -12,19 +12,19 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private GameObject _projectilePrefab;
 
     [Header("Object Pooling")]
-    [SerializeField] private int _poolSize = 10;
+    [SerializeField] private int _poolSize;
 
     [Header("Spline")]
     [SerializeField] private SplineContainer _splineR;
     [SerializeField] private SplineContainer _splineL;
 
     [Header("Apparition")]
-    [SerializeField] private float _spawnInterval = 2f;
+    [SerializeField] private float _spawnInterval;
 
     [Header("Progression de vitesse")]
-    [SerializeField] private float _projectileSpeed = 10f;
-    [SerializeField] private float _speedMultiplierAugmentation = 0.2f;
-    [SerializeField] private float _speedLimitation = 25f;
+    [SerializeField] private float _projectileSpeed;
+    [SerializeField] private float _speedMultiplierAugmentation;
+    [SerializeField] private float _speedLimitation;
 
     [Header("Difficulty Thresholds")]
     [SerializeField] private float[] _difficultyThresholds;
@@ -120,7 +120,7 @@ public class ObjectSpawner : MonoBehaviour
         return _splineL;
     }
 
-    // met en place le projectile sur sa trajectoire.
+    // ça met en place le projectile sur sa trajectoire.
     private void ConfigureProjectile(GameObject projectile, Transform spawnPoint, SplineContainer selectedSpline)
     {
         projectile.transform.position = spawnPoint.position;
@@ -136,7 +136,7 @@ public class ObjectSpawner : MonoBehaviour
         splineAnimate.Restart(true);
     }
 
-    // Recherche un projectile actuellement inutilisé.
+    // Recherche un projectile pas utilisé.
     private GameObject GetAvailableProjectile()
     {
         foreach (GameObject projectile in _projectilePool)
