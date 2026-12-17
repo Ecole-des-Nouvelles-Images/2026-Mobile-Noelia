@@ -1,153 +1,96 @@
 
 using UnityEngine;
-using UnityEngine.InputSystem;
-using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Input")]
-    [SerializeField] private InputActionReference _jump;
-
-    [Header("Jump")]
-    [SerializeField] private float _jumpForce;
+    [Header("Ground Check")]
+    [SerializeField] private float _groundNormalThreshold = 0.5f;
 
     [Header("Slide")]
-    [SerializeField] private float _slideDuration;
-    [SerializeField] private float _slideHeight;
-    [SerializeField] private float _slideRadius;
-    [SerializeField] private Transform _visual;
-    [SerializeField] private float _slideVisualScale;
+    [SerializeField] private float _slideDuration = 1f;
+    [SerializeField] private float _slideHeight = 1f;
+    [SerializeField] private float _slideRadius = 0.25f;
+    [SerializeField] private float _slideSpeed = 8f;
+    [SerializeField] private float _cameraSlideHeight = 0.5f;
 
     [Header("Touch Input")]
-    [SerializeField] private float _minimumSwipeDistance;
-
-    [Header("Dive")]
-    [SerializeField] private float _diveForce;
-
-    private Vector2 _touchStartPosition;
+    [SerializeField] private float _minimumSwipeDistance = 50f;
 
     private bool _isGrounded;
-    private bool _jumpRequested;
     private bool _isDead;
     private bool _isSliding;
-    private bool _diveRequested;
 
+    private Transform _tiltPivot;
     private float _slideTimer;
 
-    // Dimensions du collider.
     private float _originalColliderHeight;
     private float _originalColliderRadius;
     private Vector3 _originalColliderCenter;
 
-    // setting du visual.
-    private Vector3 _originalVisualScale;
-    private Vector3 _originalVisualPosition;
+    private Vector3 _originalTiltPosition;
+    private Vector3 _targetTiltPosition;
 
     private Rigidbody _rb;
     private CapsuleCollider _capsuleCollider;
     private PlayerProgression _playerProgression;
+    private SwipeController _swipeController;
 
-    private int _coins;
+    public float MinimumSwipeDistance => _minimumSwipeDistance;
 
-    public int Coins => _coins;
-    public float Distance => _playerProgression.Distance;
+    public bool CanTilt
+    {
+        get
+        {
+            return _isGrounded && !_isSliding && !_isDead;
+        }
+    }
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody>();
         _capsuleCollider = GetComponentInChildren<CapsuleCollider>();
         _playerProgression = GetComponent<PlayerProgression>();
+        _swipeController = GetComponent<SwipeController>();
 
-        // On mémorise les dimensions initiales du collider.
         _originalColliderHeight = _capsuleCollider.height;
-        _originalColliderCenter = _capsuleCollider.center;
         _originalColliderRadius = _capsuleCollider.radius;
+        _originalColliderCenter = _capsuleCollider.center;
 
-        // On mémorise la taille et la position initiales du visuel.
-        _originalVisualScale = _visual.localScale;
-        _originalVisualPosition = _visual.localPosition;
-    }
-
-    private void OnEnable()
-    {
-        _jump.action.Enable();
-    }
-
-    private void OnDisable()
-    {
-        _jump.action.Disable();
+        _tiltPivot = transform.Find("TiltPivot");
+        _originalTiltPosition = _tiltPivot.localPosition;
+        _targetTiltPosition = _originalTiltPosition;
     }
 
     private void Update()
     {
-        HandleTouchInput();
         UpdateSlide();
+        UpdateTiltPivotPosition();
     }
 
-    private void HandleTouchInput()
+    // Reçoit une demande de glissade envoyée par le SwipeController.
+    public void RequestSlide()
     {
-        if (Input.touchCount > 0)
-        {
-            Touch touch = Input.GetTouch(0);
-
-            if (touch.phase == UnityEngine.TouchPhase.Began)
-            {
-                _touchStartPosition = touch.position;
-            }
-
-            if (touch.phase == UnityEngine.TouchPhase.Ended)
-            {
-                Vector2 swipeDelta = touch.position - _touchStartPosition;
-
-                if (swipeDelta.magnitude >= _minimumSwipeDistance)
-                {
-                    // Swipe vertical vers le haut : saut.
-                    if (Mathf.Abs(swipeDelta.y) > Mathf.Abs(swipeDelta.x))
-                    {
-                        if (swipeDelta.y > 0 && _isGrounded)
-                        {
-                            _jumpRequested = true;
-                        }
-                        // Swipe vers le bas : slide ou plongeon.
-                        else if (swipeDelta.y < 0)
-                        {
-                            if (_isGrounded)
-                            {
-                                StartSlide();
-                            }
-                            else
-                            {
-                                _diveRequested = true;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private void StartSlide()
-    {
-        if (_isSliding)
+        if (_isSliding || !_isGrounded || _swipeController.IsTilting)
             return;
 
+        StartSlide();
+    }
+
+    // Initialise la glissade et adapte le collider du joueur.
+    private void StartSlide()
+    {
         _isSliding = true;
         _slideTimer = _slideDuration;
 
-        // réduit le collider.
         _capsuleCollider.height = _slideHeight;
         _capsuleCollider.radius = _slideRadius;
 
-        //  garde le bas du collider au même niveau.
         _capsuleCollider.center = new Vector3(_originalColliderCenter.x, _originalColliderCenter.y - (_originalColliderHeight - _slideHeight) / 2f, _originalColliderCenter.z);
 
-        // réduit visuellement le personnage.
-        _visual.localScale = new Vector3(_originalVisualScale.x, _originalVisualScale.y * _slideVisualScale, _originalVisualScale.z);
-        
-        // pour descendre le visual et de garder les pieds au sol
-        _visual.localPosition = new Vector3(_originalVisualPosition.x, _originalVisualPosition.y - _originalVisualScale.y * (1f - _slideVisualScale) / 2f, _originalVisualPosition.z);
+        _targetTiltPosition = _originalTiltPosition + Vector3.down * _cameraSlideHeight;
     }
 
+    // Termine la glissade et restaure le collider initial.
     private void UpdateSlide()
     {
         if (!_isSliding)
@@ -159,15 +102,18 @@ public class PlayerController : MonoBehaviour
         {
             _isSliding = false;
 
-            // On récupère le collider.
             _capsuleCollider.height = _originalColliderHeight;
             _capsuleCollider.radius = _originalColliderRadius;
             _capsuleCollider.center = _originalColliderCenter;
 
-            // On récupère le visual.
-            _visual.localScale = _originalVisualScale;
-            _visual.localPosition = _originalVisualPosition;
+            _targetTiltPosition = _originalTiltPosition;
         }
+    }
+
+    // Déplace progressivement le TiltPivot pendant la glissade.
+    private void UpdateTiltPivotPosition()
+    {
+        _tiltPivot.localPosition = Vector3.Lerp(_tiltPivot.localPosition, _targetTiltPosition, Time.deltaTime * _slideSpeed);
     }
 
     private void FixedUpdate()
@@ -175,35 +121,19 @@ public class PlayerController : MonoBehaviour
         if (_isDead)
             return;
 
-        // Aucun déplacement horizontal.
-        float horizontalSpeed = 0f;
-
-        float verticalSpeed = _rb.linearVelocity.y;
-
-        if (_jumpRequested && _isGrounded)
-        {
-            verticalSpeed = _jumpForce;
-            _isGrounded = false;
-            _jumpRequested = false;
-        }
-
-        if (_diveRequested && !_isGrounded)
-        {
-            verticalSpeed = -_diveForce;
-            _diveRequested = false;
-        }
-        _rb.linearVelocity = new Vector3(horizontalSpeed, verticalSpeed, _playerProgression.ActualSpeed);
+        _rb.linearVelocity = new Vector3(0f, _rb.linearVelocity.y, _playerProgression.ActualSpeed);
     }
 
-    // private void OnTriggerEnter(Collider other)
-    // {
-    //     if (other.CompareTag("Coin"))
-    //     {
-    //         _coins++;
-    //
-    //         Debug.Log("Coins : " + _coins);
-    //
-    //         Destroy(other.gameObject);
-    //     }
-    // }
+    // Vérifie si le joueur touche une surface qui peut le soutenir.
+    private void OnCollisionStay(Collision collision)
+    {
+        foreach (ContactPoint contact in collision.contacts)
+        {
+            if (contact.normal.y > _groundNormalThreshold)
+            {
+                _isGrounded = true;
+                return;
+            }
+        }
+    }
 }

@@ -13,29 +13,36 @@ public class PlayerProgression : MonoBehaviour
     private float _moveSpeedMultiplier = 1f;
     private float _actualProgression;
     private float _actualSpeed;
+
     private int _currentThreshold;
 
     public float Distance => _actualProgression;
     public float ActualSpeed => _actualSpeed;
 
-
     private void Update()
     {
-        UpdateSpeedAndDifficulty();
+        UpdateSpeed();
+        UpdateDistance();
+        UpdateDifficulty();
     }
     
-    private void UpdateSpeedAndDifficulty()
+    private void UpdateSpeed()
     {
         _actualSpeed = _moveSpeed * _moveSpeedMultiplier;
-
-        // Limite la vitesse maximale
-        if (_actualSpeed >= _speedLimitation)
-            _actualSpeed = _speedLimitation;
-        
+        _actualSpeed = Mathf.Min(_actualSpeed, _speedLimitation);
+    }
+    
+    private void UpdateDistance()
+    {
         _actualProgression += _actualSpeed * Time.deltaTime;
-
-        // Augmente la vitesse lorsque le joueur atteint un des seuils de vitesse
-        if (_currentThreshold < _difficultyThresholds.Length && _actualProgression >= _difficultyThresholds[_currentThreshold] && _actualSpeed < _speedLimitation)
+    }
+    
+    // Augementation de la vitesse par palier
+    private void UpdateDifficulty()
+    {
+        while (_currentThreshold < _difficultyThresholds.Length &&
+               _actualProgression >= _difficultyThresholds[_currentThreshold] &&
+               _actualSpeed < _speedLimitation)
         {
             _moveSpeedMultiplier += _speedMultiplierAugmentation;
             _currentThreshold++;
