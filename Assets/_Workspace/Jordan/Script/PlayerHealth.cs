@@ -9,7 +9,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float _maxHealth;
     [SerializeField] private float _currentHealth;
     [SerializeField] private float _healthDrainPerSecond;
-    [SerializeField] private float _damagePerHit;
+    //[SerializeField] private float _damagePerHit;
 
     [Header("Checkpoint")]
     [SerializeField] private float _checkpointRecovery;
@@ -52,12 +52,13 @@ public class PlayerHealth : MonoBehaviour
         _currentHealth = Mathf.Clamp(_currentHealth, 0f, _maxHealth);
     }
     
-    public void TakeDamage()
+    
+    public void TakeDamage(float damage)
     {
         if (_isDead)
             return;
 
-        _currentHealth -= _damagePerHit;
+        _currentHealth -= damage;
         _currentHealth = Mathf.Clamp(_currentHealth, 0f, _maxHealth);
 
         UpdateHealthUI();

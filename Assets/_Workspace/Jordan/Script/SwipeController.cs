@@ -56,7 +56,7 @@ public class SwipeController : MonoBehaviour
         if (Mathf.Abs(swipeDelta.x) >= _minimumSwipeDistance)
         {
             PlayerPos swipeTarget;
-            swipeTarget = swipeDelta.x > 0f ? PlayerPos.Left : PlayerPos.Right;
+            swipeTarget = swipeDelta.x > 0f ? PlayerPos.Right : PlayerPos.Left;
             _playerController.TiltPlayer(swipeTarget);
             //_playerController._targetRotation = swipeDelta.x > 0f ? -_maxRotation : _maxRotation;
             //_playerController._tiltTimer = _tiltDuration;

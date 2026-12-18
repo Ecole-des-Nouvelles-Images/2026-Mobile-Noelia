@@ -1,10 +1,17 @@
 
+using System;
 using UnityEngine;
 using UnityEngine.Splines;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using Random = UnityEngine.Random;
 
 public class ObjectSpawner : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private PlayerController _playerController;
+    [SerializeField] private PlayerProgression _playerProgression;
+    [SerializeField] private ScoreManager _scoreManager;
     [Header("SpawnPoints")]
     [SerializeField] private Transform[] _spawnPoints;
 
@@ -28,6 +35,8 @@ public class ObjectSpawner : MonoBehaviour
 
     [Header("Difficulty Thresholds")]
     [SerializeField] private float[] _difficultyThresholds;
+    
+    [SerializeField] private List<ProjectileConfiguration> _projectileConfigs;
 
     private List<GameObject> _projectilePool = new List<GameObject>();
 
@@ -36,13 +45,12 @@ public class ObjectSpawner : MonoBehaviour
     private int _currentThreshold;
     private float _spawnTimer;
 
-    private PlayerProgression _playerProgression;
-    private ScoreManager _scoreManager;
+    
 
     private void Awake()
     {
-        _playerProgression = GetComponentInParent<PlayerProgression>();
-        _scoreManager = FindFirstObjectByType<ScoreManager>();
+        //_playerProgression = GetComponentInParent<PlayerProgression>();
+        //_scoreManager = FindFirstObjectByType<ScoreManager>();
 
         _actualProjectileSpeed = _projectileSpeed;
 
@@ -55,17 +63,15 @@ public class ObjectSpawner : MonoBehaviour
         UpdateSpawnTimer();
     }
     
-    private void CreatePool()
-    {
-        for (int i = 0; i < _poolSize; i++)
-        {
+    private void CreatePool() {
+        for (int i = 0; i < _poolSize; i++) {
             GameObject projectile = Instantiate(_projectilePrefab, transform.position,Quaternion.identity);
 
             projectile.SetActive(false);
 
             ProjectileDamage projectileDamage = projectile.GetComponent<ProjectileDamage>();
 
-            projectileDamage.SetScoreManager(_scoreManager);
+            projectileDamage.SetupReferences(_scoreManager, _playerController);
 
             _projectilePool.Add(projectile);
         }
@@ -104,12 +110,15 @@ public class ObjectSpawner : MonoBehaviour
         if (projectile == null)
             return;
 
-        int randomIndex = Random.Range(0, _spawnPoints.Length);
+        ProjectileConfiguration projectileConfig = _projectileConfigs[Random.Range(0, _projectileConfigs.Count)];
+        projectile.GetComponent<ProjectileDamage>().ConfigureProjectile(projectileConfig,_actualProjectileSpeed );
+        
+        //int randomIndex = Random.Range(0, _spawnPoints.Length);
 
-        Transform spawnPoint = _spawnPoints[randomIndex];
-        SplineContainer selectedSpline = GetSelectedSpline(randomIndex);
+        //Transform spawnPoint = _spawnPoints[randomIndex];
+        //SplineContainer selectedSpline = GetSelectedSpline(randomIndex);
 
-        ConfigureProjectile(projectile, spawnPoint, selectedSpline);
+        //ConfigureProjectile(projectile, spawnPoint, selectedSpline);
     }
     
     private SplineContainer GetSelectedSpline(int randomIndex)
@@ -145,5 +154,13 @@ public class ObjectSpawner : MonoBehaviour
                 return projectile;
         }
         return null;
+    }
+
+    [Serializable]
+    public struct ProjectileConfiguration {
+        public Transform SpawnPoint;
+        public SplineContainer SplineContainer;
+        public float Damage;
+        public List<PlayerPos> DamagedPos;
     }
 }
