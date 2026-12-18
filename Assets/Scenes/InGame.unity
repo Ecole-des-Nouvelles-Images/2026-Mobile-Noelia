@@ -181,6 +181,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4692318161961397124, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
   m_PrefabInstance: {fileID: 6457043606139652254}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &912482008 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6410358199870704206, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+  m_PrefabInstance: {fileID: 6457043606139652254}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7d396199e5a3524b90d94af117f7e28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+--- !u!114 &912482010 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9055691090683212208, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+  m_PrefabInstance: {fileID: 6457043606139652254}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2d5150b27773fc44a77052cb26066d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProgression
+--- !u!114 &912482011 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 703356175021681526, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+  m_PrefabInstance: {fileID: 6457043606139652254}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc08ae34d34d4ee41b42f38646c4c432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &918998043
 GameObject:
   m_ObjectHideFlags: 0
@@ -432,6 +465,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!4 &1092375439 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6425848330722116481, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+  m_PrefabInstance: {fileID: 6457043606139652254}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1093492136 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5467178668483437210, guid: d76c0896659fa5047af485d94dac2646, type: 3}
@@ -885,6 +923,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1389418647 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4136378427299392378, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+  m_PrefabInstance: {fileID: 6457043606139652254}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!1 &1390542893 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4355061781365552829, guid: eb53c916a00e4494e8039db298d37807, type: 3}
@@ -977,6 +1026,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!4 &1446876564 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1117546037575885806, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+  m_PrefabInstance: {fileID: 6457043606139652254}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1495646962 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8799402938825676519, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+  m_PrefabInstance: {fileID: 6457043606139652254}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
 --- !u!1 &1831686114
 GameObject:
   m_ObjectHideFlags: 0
@@ -1480,6 +1545,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 703356175021681526, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _playerHealth
+      value: 
+      objectReference: {fileID: 912482008}
     - target: {fileID: 3728284807567525108, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1546,6 +1615,114 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1409096843}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _playerController
+      value: 
+      objectReference: {fileID: 912482011}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _playerProgression
+      value: 
+      objectReference: {fileID: 912482010}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[0].Damage
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[1].Damage
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[2].Damage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[0]._damage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[1]._damage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[0].SpawnPoint
+      value: 
+      objectReference: {fileID: 1092375439}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[1].SpawnPoint
+      value: 
+      objectReference: {fileID: 1446876564}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[2].SpawnPoint
+      value: 
+      objectReference: {fileID: 1446876564}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[0]._spawnPoint
+      value: 
+      objectReference: {fileID: 1092375439}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[1]._spawnPoint
+      value: 
+      objectReference: {fileID: 1446876564}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[0].SplineContainer
+      value: 
+      objectReference: {fileID: 1495646962}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[1].SplineContainer
+      value: 
+      objectReference: {fileID: 1389418647}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[2].SplineContainer
+      value: 
+      objectReference: {fileID: 1389418647}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[0]._splineContainer
+      value: 
+      objectReference: {fileID: 1495646962}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[1]._splineContainer
+      value: 
+      objectReference: {fileID: 1389418647}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[0].DamagedPos.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[1].DamagedPos.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[0]._damagedPos.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: _projectileConfigs.Array.data[1]._damagedPos.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: '_projectileConfigs.Array.data[0].DamagedPos.Array.data[1]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: '_projectileConfigs.Array.data[1].DamagedPos.Array.data[1]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: '_projectileConfigs.Array.data[0]._damagedPos.Array.data[1]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5804803105298617324, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}
+      propertyPath: '_projectileConfigs.Array.data[1]._damagedPos.Array.data[1]'
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6410358199870704206, guid: 581f320f3d0bab14cb0eb1a4875da3e9, type: 3}

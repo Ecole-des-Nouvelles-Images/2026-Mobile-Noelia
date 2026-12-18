@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private PlayerHealth _playerHealth;
     [Header("Ground Check")]
     [SerializeField] private float _groundNormalThreshold;
 
@@ -20,6 +22,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _rotationSpeed;
     [SerializeField] private float _tiltDuration;
     [SerializeField] private float _maxRotation;
+
+    [Header("Dodge Parameters")] 
+    [SerializeField] private float _dodgeTiming = 0.4f;
+    [SerializeField] private float _dodgePerfectTiming = 0.2f;
 
     private bool _isGrounded;
     private bool _isDead;
@@ -43,6 +49,12 @@ public class PlayerController : MonoBehaviour
     private Quaternion _initialRotation;
 
     public float MinimumSwipeDistance => _minimumSwipeDistance;
+    public PlayerPos CurrentPos => _currentPos;
+
+
+    public void TakeDamage(float damage) {
+        _playerHealth.TakeDamage(damage);
+    }
 
     public bool CanTilt
     {
@@ -57,8 +69,7 @@ public class PlayerController : MonoBehaviour
         _initialRotation = _tiltPivot.localRotation;
     }
 
-    private void Awake()
-    {
+    private void Awake() {
         _rb = GetComponent<Rigidbody>();
         _capsuleCollider = GetComponentInChildren<CapsuleCollider>();
         _playerProgression = GetComponent<PlayerProgression>();
@@ -88,8 +99,7 @@ public class PlayerController : MonoBehaviour
     }
 
     // Initialise la glissade et adapte le collider du joueur.
-    private void StartSlide()
-    {
+    private void StartSlide() {
         _isSliding = true;
         _slideTimer = _slideDuration;
 
@@ -156,12 +166,24 @@ public class PlayerController : MonoBehaviour
         _currentPos = newPos;
 
         if (newPos == PlayerPos.Left) {
-            _targetRotation = -_maxRotation;
+            _targetRotation = _maxRotation;
         }
         else if (newPos == PlayerPos.Right) {
-            _targetRotation = _maxRotation;
+            _targetRotation = -_maxRotation;
         }
         //_playerController._targetRotation = swipeDelta.x > 0f ? -_maxRotation : _maxRotation;
         _tiltTimer = _tiltDuration;
+        CheckDodgeTiming(newPos);
+    }
+
+    private void CheckDodgeTiming(PlayerPos newPos) {
+        foreach (var projectile in ProjectileDamage.ActiveProjectiles) {
+            if (projectile.IsDamagePos(newPos))continue;
+                
+            //projectile.TimeBeforeComplet
+            
+            // faire un if plus grand que ou egal pour le timing perfect et la meme chose pour 
+            // le timing correct plus petit ou egal
+        }
     }
 }
